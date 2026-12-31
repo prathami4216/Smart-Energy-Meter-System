@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Prathami Sawant",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -85.8, "left": -39, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potV",
+      "top": -116.5,
+      "left": -125,
+      "attrs": { "value": "650" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potI",
+      "top": 133.1,
+      "left": -67.4,
+      "attrs": { "value": "250" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -121.66,
+      "left": 240.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 48.23, "left": 249.67, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 169.4,
+      "left": 28.8,
+      "attrs": { "color": "green", "bounce": "0" }
+    }
+  ],
+  "connections": [
+    [ "potV:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "potV:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "potV:SIG", "uno:A0", "green", [ "v0" ] ],
+    [ "potI:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "potI:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "potI:SIG", "uno:A1", "green", [ "v0" ] ],
+    [ "oled:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "oled:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "oled:SDA", "uno:A4", "blue", [ "v0" ] ],
+    [ "oled:SCL", "uno:A5", "purple", [ "v0" ] ],
+    [ "sd1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "sd1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "sd1:CS", "uno:10", "blue", [ "v0" ] ],
+    [ "sd1:SCK", "uno:13", "purple", [ "v0" ] ],
+    [ "sd1:DI", "uno:11", "green", [ "v0" ] ],
+    [ "sd1:DO", "uno:12", "orange", [ "v0" ] ],
+    [ "btn1:1.l", "uno:2", "orange", [ "v0" ] ],
+    [ "btn1:2.l", "uno:GND.3", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
